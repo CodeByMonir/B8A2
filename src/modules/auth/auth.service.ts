@@ -1,6 +1,9 @@
 import bcrypt from "bcryptjs";
-import { pool } from "../db";
 import type { IUser, LUser } from "./auth.interface";
+import jwt from "jsonwebtoken";
+import { pool } from "../../config/db";
+import config from "../../config/env";
+import AppError from "../../utils/AppError";
 
 const signupUserIntoDB = async (payload: IUser) => {
 	const { name, email, password, role } = payload;
@@ -28,14 +31,29 @@ const loginUserIntoDB = async (payload: LUser) => {
 	);
 
 	if (user.rowCount===0){
-		throw new Error("invalid email or password");
+		throw new AppError(401, "Invalid email or password");
 	}
 
 	const matchPassword = await bcrypt.compare(password, user.rows[0].password);
 
 	if (!matchPassword) {
-		throw new Error("invalid email or password");
+		throw new AppError(401, "Invalid email or password");
 	}
+
+
+	const {id, name, role} = user.rows[0];
+
+	const jwtPayload = {
+		id: id,
+		name: name,
+		email: email,
+		role: role
+	}
+
+	const accessToken = jwt.sign(jwtPayload, config.jwt_secret, {expiresIn: config.jwt_validation});
+
+	delete user.rows[0].password;
+	return {accessToken, user: user.rows[0]};
 }
 
 export const authService = {
