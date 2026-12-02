@@ -2,7 +2,7 @@
   "name": "b8a1",
   "version": "1.0.0",
   "description": "",
-  "main": "dist/server.js",
+  "main": "server.js",
   "scripts": {
     "start": "node dist/server.js",
     "dev": "tsx watch ./src/server.ts",
