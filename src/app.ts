@@ -15,7 +15,6 @@ app.use(express.text());
 app.use("/api/v1/auth", authRouter);
 app.use("/api/v1/events", eventsRouter);
 app.use("/api/v1/bookings", bookingsRouter);
-app.use(notFound);
 
 
 app.get("/", (req: Request, res: Response) => {
@@ -26,6 +25,7 @@ app.get("/", (req: Request, res: Response) => {
 	});
 });
 
+app.use(notFound);
 // Global Error Handler
 app.use(globalErrorHandler);
 
