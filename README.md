@@ -546,6 +546,7 @@ workflows.
 **Monir Hossen**\
 
 Interview Video (Public): [Q&A For PH](https://canva.link/n6y2h4oe7ia2dih)\
+Live Link for EventHive (Public): [EventHive](https://event-hive-two-blush.vercel.app/)\
 GitHub: [CodeByMonir](https://github.com/CodeByMonir)\
 Portfolio: [codebymonir.vercel.app](https://codebymonir.vercel.app)
 
