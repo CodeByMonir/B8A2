@@ -1,5 +1,5 @@
 import express, { type Application, type Request, type Response } from "express";
-import globalErrorHandler from "./middleware/globalErrorHandler";
+import globalErrorHandler from "./middleware/globalErrorHandler.js";
 import notFound from "./middleware/notFound";
 import { authRouter } from "./modules/auth/auth.route";
 import { eventsRouter } from "./modules/event/events.route";
