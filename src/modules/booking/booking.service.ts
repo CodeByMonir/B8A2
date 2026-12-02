@@ -82,7 +82,7 @@ const createBookingsIntoDB = async (
 		const bookingResult = await client.query(
 			`
 			INSERT INTO bookings (
-				user_id,
+				attendee_id,
 				event_id,
 				tickets_booked,
 				total_price,
@@ -92,7 +92,7 @@ const createBookingsIntoDB = async (
 			RETURNING
 				id,
 				event_id,
-				user_id AS attendee_id,
+				attendee_id AS attendee_id,
 				tickets_booked,
 				total_price,
 				status,
@@ -139,7 +139,7 @@ const showAllBookingsFromDB = async (userId: number) => {
 		FROM bookings AS b
 		INNER JOIN events AS e
 			ON b.event_id = e.id
-		WHERE b.user_id = $1
+		WHERE b.attendee_id = $1
 		ORDER BY b.created_at DESC
 		`,
 		[userId],
@@ -181,7 +181,7 @@ const cancelBookingsFromDB = async (bookingId: number, attendeeId: number) => {
 		const booking = bookingResult.rows[0];
 
 		// 4. Check booking ownership
-		if (Number(booking.user_id) !== Number(attendeeId)) {
+		if (Number(booking.attendee_id) !== Number(attendeeId)) {
 			throw new AppError(
 				403,
 				"You are not authorized to cancel this booking",
@@ -233,7 +233,7 @@ const cancelBookingsFromDB = async (bookingId: number, attendeeId: number) => {
 			RETURNING
 				id,
 				event_id,
-				user_id AS attendee_id,
+				attendee_id AS attendee_id,
 				tickets_booked,
 				total_price,
 				status,

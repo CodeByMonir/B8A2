@@ -40,7 +40,7 @@ export const connectDB = async (): Promise<void> => {
             await pool.query(`
                 CREATE TABLE IF NOT EXISTS bookings (
                     id SERIAL PRIMARY KEY,
-                    user_id INT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+                    attendee_id INT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
                     event_id INT NOT NULL REFERENCES events(id) ON DELETE CASCADE,
                     tickets_booked INTEGER NOT NULL CHECK (tickets_booked > 0),
                     total_price NUMERIC(10, 2) NOT NULL CHECK (total_price >= 0),
