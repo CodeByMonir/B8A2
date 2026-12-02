@@ -22,7 +22,7 @@ export const connectDB = async (): Promise<void> => {
         await pool.query(`
                 CREATE TABLE IF NOT EXISTS events(
                 id SERIAL PRIMARY KEY,
-                title VARCHAR(255) UNIQUE NOT NULL,
+                title VARCHAR(255) NOT NULL,
                 description TEXT,
                 category VARCHAR(100),
                 date TIMESTAMP NOT NULL,
@@ -35,6 +35,28 @@ export const connectDB = async (): Promise<void> => {
                 updated_at TIMESTAMP NOT NULL DEFAULT NOW()
                 );
             `);
+
+
+            await pool.query(`
+                CREATE TABLE IF NOT EXISTS bookings (
+                    id SERIAL PRIMARY KEY,
+                    user_id INT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+                    event_id INT NOT NULL REFERENCES events(id) ON DELETE CASCADE,
+                    tickets_booked INTEGER NOT NULL CHECK (tickets_booked > 0),
+                    total_price NUMERIC(10, 2) NOT NULL CHECK (total_price >= 0),
+                    status VARCHAR(20) NOT NULL DEFAULT 'pending'
+                        CHECK (status IN ('pending', 'confirmed', 'cancelled')),
+                    created_at TIMESTAMP NOT NULL DEFAULT NOW(),
+                    updated_at TIMESTAMP NOT NULL DEFAULT NOW()
+                );
+            `);
+
+            await pool.query(`
+                ALTER TABLE bookings
+                ADD COLUMN IF NOT EXISTS total_price NUMERIC(10, 2)
+                NOT NULL DEFAULT 0
+            `);
+
 
 		console.log("Database Connected!!!");
 	} catch (error) {

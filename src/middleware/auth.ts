@@ -69,7 +69,7 @@ const auth = async (req: Request, res: Response, next: NextFunction) => {
 			return sendResponse(res, {
 				statusCode: 401,
 				success: false,
-				message: "Unauthorized: Invalid or expired token",
+				message: "Unauthorized: missing/invalid token",
 			});
 		}
 
