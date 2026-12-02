@@ -67,6 +67,23 @@ PostgreSQL for relational data storage.
   Postman        API testing
   Neon           Hosted PostgreSQL database
 
+### Installed Dependencies
+
+The project uses the following dependencies from `package.json`:
+
+| Package | Purpose |
+|---|---|
+| `express` (`^5.3.0`) | Express 5 web framework |
+| `pg` (`^8.23.1`) | PostgreSQL connection pool and queries |
+| `bcryptjs` (`^3.0.3`) | Password hashing |
+| `jsonwebtoken` (`^9.0.3`) | JWT generation and verification |
+| `dotenv` (`^18.0.10`) | Environment variable loading |
+| `zod` (`^4.6.7`) | Request data validation |
+| `tsx` (`^4.23.15`) | TypeScript execution and development watch mode |
+| `@types/express` (`^5.0.6`) | Express type definitions |
+| `@types/jsonwebtoken` (`^9.0.10`) | JWT type definitions |
+| `@types/pg` (`^8.23.1`) | PostgreSQL type definitions |
+
 ## Project Architecture
 
 The application follows a feature-based, layered architecture:
@@ -467,7 +484,7 @@ For protected endpoints, add the JWT to the `Authorization` header.
 
 ## Security and Data Integrity
 
--   Passwords are stored as bcrypt hashes, never as plain text.
+-   Passwords are stored as `bcryptjs` hashes, never as plain text.
 -   JWT secrets and database credentials are provided through
     environment variables.
 -   Protected routes verify JWTs before accessing user-specific
