@@ -88,34 +88,69 @@ The project uses the following dependencies from `package.json`:
 
 The application follows a feature-based, layered architecture:
 
-``` text
-src/
-├── app.ts
-├── server.ts
-├── config/
-│   ├── db.ts
-│   └── env.ts
-├── middleware/
-│   ├── auth.middleware.ts
-│   └── error.middleware.ts
-├── utils/
-└── modules/
-    ├── auth/
-    │   ├── auth.route.ts
-    │   ├── auth.controller.ts
-    │   ├── auth.service.ts
-    │   └── ...
-    ├── event/
-    │   ├── event.route.ts
-    │   ├── event.controller.ts
-    │   ├── event.service.ts
-    │   └── ...
-    └── booking/
-        ├── booking.route.ts
-        ├── booking.controller.ts
-        ├── booking.service.ts
-        └── ...
+
+```text
+B8A2/
+├── .env
+├── .git/
+├── .gitignore
+├── dist/
+├── node_modules/
+├── package-lock.json
+├── package.json
+├── README.md
+│
+├── src/
+│   ├── app.ts
+│   │
+│   ├── config/
+│   │   ├── db.ts
+│   │   └── env.ts
+│   │
+│   ├── middleware/
+│   │   ├── auth.ts
+│   │   ├── authorize.ts
+│   │   ├── globalErrorHandler.ts
+│   │   ├── notFound.ts
+│   │   └── validateRequest.ts
+│   │
+│   ├── modules/
+│   │   ├── auth/
+│   │   │   ├── auth.controller.ts
+│   │   │   ├── auth.interface.ts
+│   │   │   ├── auth.route.ts
+│   │   │   ├── auth.service.ts
+│   │   │   └── auth.validation.ts
+│   │   │
+│   │   ├── booking/
+│   │   │   ├── booking.controller.ts
+│   │   │   ├── booking.interface.ts
+│   │   │   ├── booking.route.ts
+│   │   │   ├── booking.service.ts
+│   │   │
+│   │   └── event/
+│   │       ├── events.controller.ts
+│   │       ├── events.interface.ts
+│   │       ├── events.route.ts
+│   │       └── events.service.ts
+│   │
+│   ├── types/
+│   │   ├── index.d.ts
+│   │   ├── roles.ts
+│   │   ├── user.ts
+│   │   └── userRole.ts
+│   │
+│   ├── utils/
+│   │   ├── AppError.ts
+│   │   └── sendResponse.ts
+│   │
+│   └── server.ts
+│
+├── tsconfig.json
+├── tsup.config.ts
+└── vercel.json
 ```
+
 
 Each feature is separated into clear responsibilities:
 
