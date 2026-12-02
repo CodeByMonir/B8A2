@@ -12,11 +12,9 @@
   "author": "",
   "license": "ISC",
   "type": "module",
-  "devDependencies": {
-    "@types/node": "^26.6.11",
-    "typescript": "^7.0.2"
-  },
   "dependencies": {
+    "@types/node": "^26.6.11",
+    "typescript": "^7.0.2",
     "@types/express": "^5.0.6",
     "@types/jsonwebtoken": "^9.0.10",
     "@types/pg": "^8.23.1",
