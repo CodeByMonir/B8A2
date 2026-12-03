@@ -11,12 +11,29 @@ const createEvents = async (req: Request, res: Response, next: NextFunction) => 
 			req.user!.id,
 		);
 
-		sendResponse(res, {
-			statusCode: 201,
-			success: true,
-			message: "Event created successfully!",
-			data: result,
-		});
+		if (req.body?.price && req.body?.price < 0) {
+			sendResponse(res, {
+				success: false,
+				statusCode: 400,
+				message: "Price cannot be negative",
+			});
+			return;
+		}
+
+		if (req.body?.total_seats && req.body?.total_seats <= 0) {
+			sendResponse(res, {
+				success: false,
+				statusCode: 400,
+				message: "Total seats cannot be zero or negative",
+			});
+			return;
+		}
+			sendResponse(res, {
+				statusCode: 201,
+				success: true,
+				message: "Event created successfully!",
+				data: result,
+			});
 	} catch (error) {
 		next(error);
 	}
@@ -24,7 +41,7 @@ const createEvents = async (req: Request, res: Response, next: NextFunction) => 
 
 const getAllEvents = async (req: Request, res: Response, next: NextFunction) => {
 	try {
-		const result = await EventsService.getAllEventsFromDB();
+		const result = await EventsService.getAllEventsFromDB(req.query.search as string);
 
 		sendResponse(res, {
 			statusCode: 200,

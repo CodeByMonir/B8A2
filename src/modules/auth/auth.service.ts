@@ -62,12 +62,12 @@ const loginUserIntoDB = async (payload: LUser) => {
 		role: role,
 	};
 
-	const accessToken = jwt.sign(jwtPayload, config.jwt_secret, {
+	const token = jwt.sign(jwtPayload, config.jwt_secret, {
 		expiresIn: config.jwt_validation,
 	});
 
 	delete user.rows[0].password;
-	return { accessToken, user: user.rows[0] };
+	return { token, user: user.rows[0] };
 };
 
 export const authService = {
