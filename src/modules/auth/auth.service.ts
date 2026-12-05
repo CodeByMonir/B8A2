@@ -10,7 +10,6 @@ const signupUserIntoDB = async (payload: IUser) => {
 		const { name, email, password, role } = payload;
 
 		const hasPassword = await bcrypt.hash(password, 10);
-		// console.log(hasPassword);
 
 		const result = await pool.query(
 			`
